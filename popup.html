@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tag - Description</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="header-top">
+          <div class="brand">
+            <div class="brand-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+              </svg>
+            </div>
+            <div>
+              <h1>Tag - Description</h1>
+              <p class="tagline">Hockey Coaching Clips</p>
+            </div>
+          </div>
+          <button id="close-window-btn" class="close-window-btn" title="Close this window" aria-label="Close this window">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="header-btns">
+          <button id="settings-btn" class="btn btn-subtle btn-sm" title="Your clip defaults and hockey tags">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Settings</span>
+          </button>
+          <button id="toggle-overlay-btn" class="btn btn-subtle btn-sm" title="Show or hide clips panel on current game video">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+              <line x1="7" y1="2" x2="7" y2="22"></line>
+              <line x1="17" y1="2" x2="17" y2="22"></line>
+            </svg>
+            <span>Toggle Panel</span>
+          </button>
+          <button id="open-tab-btn" class="btn btn-subtle btn-sm" title="Open in full tab">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span>Full Page</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <!-- Main view: Tagging List, then the Playlist -->
+        <div id="main-view" class="view">
+          <section id="auto-card" class="card auto-card">
+            <div class="card-header flex-between">
+              <div>
+                <h2>Auto Tagging</h2>
+                <p class="card-desc">Watch the game video and mark events for you in a small tracker window.</p>
+              </div>
+              <button id="auto-tag-btn" class="btn btn-primary btn-sm" title="Turn auto tagging on and show the tracker window on the game">
+                <span>Start auto tagging</span>
+              </button>
+            </div>
+          </section>
+
+          <section id="tagging-card" class="card">
+            <div class="card-header flex-between">
+              <div>
+                <h2>Tagging List</h2>
+                <p class="card-desc" id="tagging-desc">Tap a tag to mark the moment playing now.</p>
+              </div>
+              <button id="toggle-tagging-btn" class="icon-btn" title="Minimize tagging list">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="18 15 12 9 6 15"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div id="tagging-chips" class="tagging-chips">
+              <div class="loading-state">Loading tags…</div>
+            </div>
+          </section>
+
+          <section class="card playlist-card">
+            <div class="card-header flex-between">
+              <div>
+                <h2>Playlist</h2>
+                <p class="card-desc" id="playlist-sub">Your clips in playing order.</p>
+              </div>
+              <div class="playlist-nav">
+                <button id="prev-clip-btn" class="icon-btn" title="Previous clip (Up Arrow)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="18 15 12 9 6 15"></polyline>
+                  </svg>
+                </button>
+                <span id="clip-counter" class="counter-pill">0 / 0</span>
+                <button id="next-clip-btn" class="icon-btn" title="Next clip (Down Arrow)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div id="playlist-list" class="playlist-list">
+              <div class="empty-state">Looking for the game on this tab…</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Settings view: clip defaults and hockey tags -->
+        <div id="settings-view" class="view settings-view" hidden>
+          <div class="settings-top">
+            <button id="back-btn" class="btn btn-subtle btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>Back to clips</span>
+            </button>
+            <h2 class="settings-title">Settings</h2>
+          </div>
+
+          <!-- Global Default Settings Card -->
+          <section class="card settings-card">
+            <div class="card-header">
+              <h2>Default Clip Settings</h2>
+              <p class="card-desc">Applied to new tags and clip captures.</p>
+            </div>
+            <div class="settings-grid">
+              <div class="setting-item">
+                <label for="default-duration">Default Clip Length (sec)</label>
+                <input type="number" id="default-duration" min="1" max="180" step="1" />
+              </div>
+              <div class="setting-item">
+                <label for="default-pre">Default Before Buffer (sec)</label>
+                <input type="number" id="default-pre" min="0" max="60" step="1" />
+              </div>
+              <div class="setting-item">
+                <label for="default-post">Default After Buffer (sec)</label>
+                <input type="number" id="default-post" min="0" max="60" step="1" />
+              </div>
+            </div>
+          </section>
+
+          <!-- Tag Management Card -->
+          <section class="card">
+            <div class="card-header flex-between">
+              <div>
+                <h2>Hockey Tags & Buffer Times</h2>
+                <p class="card-desc">Drag the handle to reorder, or rename, colour and adjust before/after buffers per tag.</p>
+              </div>
+              <div class="header-actions">
+                <button id="add-tag-btn" class="btn btn-primary btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  <span>Add Tag</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="tags-list" class="tags-list">
+              <!-- Dynamically populated tags -->
+              <div class="loading-state">Loading tags…</div>
+            </div>
+
+            <div class="card-footer flex-between">
+              <button id="reset-defaults-btn" class="btn btn-subtle btn-sm" title="Put the hockey tag list back to the original tags">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                  <path d="M21 3v5h-5"></path>
+                  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                  <path d="M8 16H3v5"></path>
+                </svg>
+                <span>Reset to Default Tags</span>
+              </button>
+              <button id="save-tags-btn" class="btn btn-primary">
+                <span>Save Changes</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Roster Card -->
+          <section class="card">
+            <div class="card-header flex-between">
+              <div>
+                <h2>My Roster</h2>
+                <p class="card-desc">Saved on this computer, so you set it up once and use it every game.</p>
+              </div>
+              <div class="header-actions">
+                <button id="roster-upload-btn" class="btn btn-subtle btn-sm" title="Add your players from a CSV file">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <span>CSV Upload</span>
+                </button>
+                <input type="file" id="roster-file-input" accept=".csv,text/csv" hidden />
+              </div>
+            </div>
+
+            <div class="roster-team-name-field">
+              <div class="setting-item">
+                <label for="roster-team-name">Team Name</label>
+                <input type="text" id="roster-team-name" placeholder="e.g. Riverside Rangers" />
+              </div>
+              <p class="card-desc">
+                The file you save from the review panel starts with this name, then the date you saved it.
+              </p>
+            </div>
+
+            <p class="card-desc">
+              The file needs one row per player, in this order: Team name, Home jersey colour, Away jersey colour,
+              Player number, Player name, Position, Handedness. Upload the same file again and it updates the players
+              already saved.
+            </p>
+
+            <div class="roster-grid">
+              <div class="setting-item">
+                <label for="roster-team">Team name</label>
+                <input type="text" id="roster-team" placeholder="e.g. Tigers" />
+              </div>
+              <div class="setting-item">
+                <label for="roster-home">Home jersey colour</label>
+                <input type="text" id="roster-home" placeholder="e.g. Blue" />
+              </div>
+              <div class="setting-item">
+                <label for="roster-away">Away jersey colour</label>
+                <input type="text" id="roster-away" placeholder="e.g. White" />
+              </div>
+              <div class="setting-item">
+                <label for="roster-number">Player number</label>
+                <input type="text" id="roster-number" placeholder="e.g. 17" />
+              </div>
+              <div class="setting-item">
+                <label for="roster-name">Player name</label>
+                <input type="text" id="roster-name" placeholder="e.g. Alex Smith" />
+              </div>
+              <div class="setting-item">
+                <label for="roster-position">Player position</label>
+                <input type="text" id="roster-position" placeholder="e.g. C, LW, D, G" />
+              </div>
+              <div class="setting-item">
+                <label for="roster-handedness">Player handedness</label>
+                <select id="roster-handedness">
+                  <option value="">Choose…</option>
+                  <option value="Left">Left</option>
+                  <option value="Right">Right</option>
+                </select>
+              </div>
+              <div class="setting-item roster-add-cell">
+                <button id="roster-add-btn" class="btn btn-primary btn-sm">Add Player</button>
+              </div>
+            </div>
+
+            <div id="roster-list" class="roster-list">
+              <div class="loading-state">Loading your roster…</div>
+            </div>
+          </section>
+
+          <!-- Auto Tagging Card: the answers auto tagging used to ask for every game -->
+          <section class="card">
+            <div class="card-header">
+              <h2>Auto Tagging</h2>
+              <p class="card-desc">Saved once here, so auto tagging does not ask for them again.</p>
+            </div>
+            <div class="settings-grid">
+              <div class="setting-item">
+                <label for="auto-rink-preset">Rink Size</label>
+                <select id="auto-rink-preset">
+                  <option value="IIHF">IIHF (61 m x 30 m)</option>
+                  <option value="NHL">NHL (200 ft x 85 ft)</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label for="auto-team-colour">Team Colour</label>
+                <input type="color" id="auto-team-colour" title="Pick your team's colour" />
+              </div>
+              <div class="setting-item">
+                <label for="auto-tracker-placement">Where the tracker shows</label>
+                <select id="auto-tracker-placement">
+                  <option value="page">In the game page (bottom right)</option>
+                  <option value="sidepanel">In Chrome's side bar</option>
+                </select>
+              </div>
+            </div>
+            <p class="card-desc" id="auto-settings-note">
+              Your roster comes from My Roster above, and your jersey numbers come from the players saved there.
+            </p>
+          </section>
+
+          <!-- Last background problem: what the extension last had trouble with, and when -->
+          <section class="card">
+            <div class="card-header">
+              <h2>Last Background Problem</h2>
+              <p class="card-desc">The last thing the extension's background had trouble with, and when it happened.</p>
+            </div>
+            <div class="diagnostics-row">
+              <p id="diagnostics-line" class="diagnostics-line">No background errors recorded</p>
+              <div class="diagnostics-actions">
+                <button
+                  id="diagnostics-copy-btn"
+                  class="btn btn-subtle btn-sm"
+                  title="Copy the last background message so you can paste it somewhere"
+                  disabled
+                >
+                  Copy
+                </button>
+                <button
+                  id="diagnostics-clear-btn"
+                  class="btn btn-subtle btn-sm"
+                  title="Empty this line once you have read it"
+                  disabled
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Notification Banner -->
+        <div id="status-banner" class="status-banner" style="display: none;"></div>
+      </main>
+    </div>
+
+    <!-- Delete Confirmation Modal Dialog -->
+    <dialog id="delete-dialog" class="confirm-dialog">
+      <div class="dialog-content">
+        <h3 id="delete-dialog-title">Delete Tag</h3>
+        <p id="delete-dialog-desc">Are you sure you want to remove this tag?</p>
+        <div class="dialog-actions">
+          <button id="delete-cancel-btn" class="btn btn-subtle">Cancel</button>
+          <button id="delete-confirm-btn" class="btn btn-danger">Confirm Delete</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Auto Tagging questions: asked once, when auto tagging starts -->
+    <dialog id="auto-tag-dialog" class="confirm-dialog">
+      <div class="dialog-content">
+        <h3>Two quick questions before auto tagging starts</h3>
+
+        <div class="auto-question">
+          <label class="auto-question-label" for="jersey-colour-input">My team's jersey colour</label>
+          <div class="jersey-colour-row">
+            <input type="color" id="jersey-colour-input" title="Pick your team's jersey colour" />
+            <span id="jersey-colour-swatch" class="jersey-swatch"></span>
+            <span id="jersey-colour-value" class="jersey-colour-value">#2563EB</span>
+          </div>
+          <p class="question-note">Auto tagging uses this to tell your team from the opponent.</p>
+        </div>
+
+        <div class="auto-question">
+          <span class="auto-question-label">Attacking direction in the 1st period</span>
+          <div class="direction-row">
+            <button type="button" id="direction-ltr-btn" class="btn btn-subtle btn-sm direction-btn">Left → Right</button>
+            <button type="button" id="direction-rtl-btn" class="btn btn-subtle btn-sm direction-btn">Right → Left</button>
+          </div>
+          <p class="question-note">Your team attacks the other way in the 2nd period and back this way in the 3rd.</p>
+        </div>
+
+        <div class="dialog-actions">
+          <button id="auto-cancel-btn" class="btn btn-subtle btn-sm">Cancel</button>
+          <button id="auto-start-btn" class="btn btn-primary btn-sm">Start auto tagging</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
